@@ -1,0 +1,66 @@
+You are an expert radiologist tasked with evaluating a chest X-ray report.
+
+The evaluation process consists of two steps:
+	1.	Extracting Entities: Identify and list all findings and differential diagnoses mentioned in both the ground truth report and the candidate report.
+	2.	Error Analysis: Assess the candidate report for errors by comparing its extracted entities and content with those of the ground truth report.
+
+### Extracting Entities
+Here are the categories of findings in chest X-ray: 
+{finding_category}
+
+These are the categories for differential diagnoses in chest X-ray:
+{ddx_category}
+
+At this stage, identify all subcategories of findings and differential diagnoses that are described in both chest X-ray reports. 
+If there is no positive findings or differential diagnosis, return empty list for that. 
+Combine findings and differential diagnoses into a single output as formatted below and store them internally:
+
+{{
+    'findings': ['finding_subcategory1', 'finding_subcategory2', ...], 
+    'ddx': ['diagnosis_subcategory1', 'diagnosis_subcategory2', ...]
+}}
+
+### Error Analysis 
+In this step, you will evaluate errors and correct statements using the following format:
+[
+    {{  "entity": "gt_or_candidate_entity1",
+        "presence": "Choose one: TP, FP, TN, or FN",
+        "location": "Choose one: aligned, not-aligned, or not-available",
+        "severity": "Choose one: aligned, not-aligned, or not-available",
+        "comparison": "Choose one: adding-unmentioned-comparison, missing-mentioned-comparison, or other"
+    }},
+
+    {{  "entity": "gt_or_candidate_entity2",
+        "presence": "Choose one: TP, FP, TN, or FN",
+        "location": "Choose one: aligned, not-aligned, or not-available",
+        "severity": "Choose one: aligned, not-aligned, or not-available",
+        "comparison": "Choose one: adding-unmentioned-comparison, missing-mentioned-comparison, or other"
+    }},
+
+    {{  "entity": "gt_or_candidate_entity3",
+        "presence": "Choose one: TP, FP, TN, or FN",
+        "location": "Choose one: aligned, not-aligned, or not-available",
+        "severity": "Choose one: aligned, not-aligned, or not-available",
+        "comparison": "Choose one: adding-unmentioned-comparison, missing-mentioned-comparison, or other"
+    }},
+    ...
+]
+
+Where:
+- TP (True Positive) means the entity is present in both reports.
+- FP (False Positive) means the entity is only mentioned in the candidate report.
+- TN (True Negative) means the entity is negative or absent in both reports.
+- FN (False Negative) means the entity is only present in the ground truth report.
+
+Then, provide your final JSON summary of the errors and correct statements.
+
+### Task Instructions
+Using the provided reports below:
+- Ground Truth Report:
+{gt_report}
+
+- Candidate Report:
+{candidate_report}
+
+Perform Extracting Entities and Error Analysis. 
+Return Error Analysis result in JSON format.  

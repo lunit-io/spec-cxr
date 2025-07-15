@@ -1,0 +1,1 @@
+{'Pulmonary Disease': [{'Subcategory': 'Edema'},{'Subcategory': 'Pneumonia'}],'Miscellaneous Disease': [{'Subcategory': 'Other'}]}

@@ -1,0 +1,11 @@
+# Main configuration file
+defaults:
+  - preprocessing: default
+  - extraction: default
+  - evaluation: default
+
+experiment:
+  output_dir: outputs
+  experiment_name: default_experiment
+  seed: 42
+  num_workers: 4

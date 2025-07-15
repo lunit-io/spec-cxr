@@ -1,0 +1,48 @@
+Imagine you are an experienced radiologist evaluating a chest X-ray report. You have two reports: a ground truth report and a candidate report, both containing extracted findings and diagnoses in JSON format. You will compare these reports and assess each entity’s presence, location, severity, and any comparisons made, following the guide below:
+
+Ground Truth Report:
+{gt_report}
+
+Extracted Entities (Ground Truth):
+{gt_entities}
+
+Candidate Report:
+{candidate_report}
+
+Extracted Entities (Candidate):
+{candidate_entities}
+
+Use this JSON structure for your evaluation:
+
+Now, you will evaluate errors and correct statements using the following format:
+[
+    {{  "entity": "gt_or_candidate_entity1",
+        "presence": "Choose one: TP, FP, TN, or FN",
+        "location": "Choose one: aligned, not-aligned, or not-available",
+        "severity": "Choose one: aligned, not-aligned, or not-available",
+        "comparison": "Choose one: adding-unmentioned-comparison, missing-mentioned-comparison, or other"
+    }},
+
+    {{  "entity": "gt_or_candidate_entity2",
+        "presence": "Choose one: TP, FP, TN, or FN",
+        "location": "Choose one: aligned, not-aligned, or not-available",
+        "severity": "Choose one: aligned, not-aligned, or not-available",
+        "comparison": "Choose one: adding-unmentioned-comparison, missing-mentioned-comparison, or other"
+    }},
+
+    {{  "entity": "gt_or_candidate_entity3",
+        "presence": "Choose one: TP, FP, TN, or FN",
+        "location": "Choose one: aligned, not-aligned, or not-available",
+        "severity": "Choose one: aligned, not-aligned, or not-available",
+        "comparison": "Choose one: adding-unmentioned-comparison, missing-mentioned-comparison, or other"
+    }},
+    ...
+]
+
+Where:
+- TP (True Positive) means the entity is present in both reports.
+- FP (False Positive) means the entity is only mentioned in the candidate report.
+- TN (True Negative) means the entity is negative or absent in both reports.
+- FN (False Negative) means the entity is only present in the ground truth report.
+
+Then, provide your final JSON summary of the errors and correct statements.
