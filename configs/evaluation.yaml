@@ -1,6 +1,0 @@
-# Evaluation configuration
-evaluation:
-  prompt_file: evaluate_report.txt
-  model: o1
-  pair_list: data/metadata/pair_list.json
-  saving_dir: data/eval_results

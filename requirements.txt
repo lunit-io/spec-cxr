@@ -1,4 +1,5 @@
 # List your project dependencies here
+pre-commit
 click==8.1.3
 hydra-core==1.3.2
 omegaconf>=2.2

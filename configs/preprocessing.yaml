@@ -1,6 +1,0 @@
-# Preprocessing configuration
-preprocessing:
-  input_csv: data/raw/50_samples_gt_and_candidates.csv
-  gt_dir: data/processed/gt_reports
-  candidate_dir: data/processed/candidate_reports
-  report_types: ["radgraph", "bertscore", "s_emb", "bleu"]

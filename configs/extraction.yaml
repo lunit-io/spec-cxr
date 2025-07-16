@@ -1,6 +1,0 @@
-# Extraction configuration
-extraction:
-  prompt_file: extract_entities.txt
-  model: gpt-4o
-  target_dir: data/processed/gt_reports
-  saving_dir: data/processed/gt_reports_entities
