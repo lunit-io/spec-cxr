@@ -83,4 +83,4 @@ repos:
     hooks:
       - id: yamllint
         args: ['-c=.yamllint']
-        exclude: ^configs/prompt\.yaml$
+        exclude: ^configs/evaluation_prompt\.yaml$

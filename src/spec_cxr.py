@@ -1,18 +1,19 @@
 from dataclasses import dataclass
-from typing import Any, Dict, List, Optional
+from typing import Any, Dict, List, Literal, Optional, Tuple
 
 import rootutils
+from pydantic import BaseModel
 
 root = rootutils.setup_root(__file__, indicator=".project_root", pythonpath=True)
 
 from src.api_clients import get_api_client
 from src.constants import (
-    DDX_CATEGORIES,
+    ALL_ENTITIES,
+    ENTITY_EXTRACTION_PROMPT,
     EVALUATION_PROMPT,
-    FINDING_CATEGORIES,
     AttributeEvaluation,
+    EntityExtraction,
     FindingPresence,
-    ReportEval,
 )
 
 
@@ -24,7 +25,6 @@ class EvaluationResult:
     ref_report: str
     evaluation_result: List[Dict[str, Any]]
     error_counts: Optional[int] = None
-    schema_validation_error: bool = False
     error_message: Optional[str] = None
 
 
@@ -48,8 +48,8 @@ class ErrorCounter:
 
         for finding_eval in evaluation_result:
             self._count_presence_errors(finding_eval)
-            self._count_location_errors(finding_eval)
-            self._count_severity_errors(finding_eval)
+            self._count_attribute_errors(finding_eval, "location")
+            self._count_attribute_errors(finding_eval, "severity")
             self._count_comparison_errors(finding_eval)
 
         return self._get_total_errors()
@@ -66,27 +66,21 @@ class ErrorCounter:
         if presence in self.error_types["presence"]:
             self.error_types["presence"][presence] += 1
 
-    def _count_location_errors(self, finding_eval: Dict[str, Any]) -> None:
-        """Count location-related errors."""
-        if finding_eval.get("location") == AttributeEvaluation.NOT_ALIGNED.value:
-            self.error_types["location"][AttributeEvaluation.NOT_ALIGNED.value.replace("-", "_")] += 1
-
-    def _count_severity_errors(self, finding_eval: Dict[str, Any]) -> None:
-        """Count severity-related errors."""
-        if finding_eval.get("severity") == AttributeEvaluation.NOT_ALIGNED.value:
-            self.error_types["severity"][AttributeEvaluation.NOT_ALIGNED.value.replace("-", "_")] += 1
+    def _count_attribute_errors(self, finding_eval: Dict[str, Any], attribute: str) -> None:
+        """Count errors for location and severity attributes."""
+        if finding_eval.get(attribute) == AttributeEvaluation.NOT_ALIGNED.value:
+            error_key = AttributeEvaluation.NOT_ALIGNED.value.replace("-", "_")
+            self.error_types[attribute][error_key] += 1
 
     def _count_comparison_errors(self, finding_eval: Dict[str, Any]) -> None:
         """Count comparison-related errors."""
         comparison = finding_eval.get("comparison")
-        if comparison == AttributeEvaluation.ADDING_UNMENTIONED_COMPARISON.value:
-            self.error_types["comparison"][
-                AttributeEvaluation.ADDING_UNMENTIONED_COMPARISON.value.replace("-", "_")
-            ] += 1
-        elif comparison == AttributeEvaluation.MISSING_MENTIONED_COMPARISON.value:
-            self.error_types["comparison"][
-                AttributeEvaluation.MISSING_MENTIONED_COMPARISON.value.replace("-", "_")
-            ] += 1
+        if comparison in [
+            AttributeEvaluation.ADDING_UNMENTIONED_COMPARISON.value,
+            AttributeEvaluation.MISSING_MENTIONED_COMPARISON.value,
+        ]:
+            error_key = comparison.replace("-", "_")
+            self.error_types["comparison"][error_key] += 1
 
     def _get_total_errors(self) -> int:
         """Calculate total number of errors across all categories."""
@@ -104,16 +98,12 @@ class EvaluationProcessor:
         result = EvaluationResult(pred_report=pred, ref_report=ref, evaluation_result=evaluation_result)
 
         try:
-            # Validate schema
-            ReportEval.model_validate({"entities": evaluation_result})
-
             # Remove true negatives and count errors
             filtered_result = self._remove_true_negatives(evaluation_result)
             result.evaluation_result = filtered_result
             result.error_counts = self.error_counter.count_errors(filtered_result)
 
         except Exception as e:
-            result.schema_validation_error = True
             result.error_message = str(e)
 
         return result
@@ -142,7 +132,58 @@ class SPECCXRMetric:
         self.model_name = model_name
         self.evaluation_processor = EvaluationProcessor()
 
-    def _evaluate_report(self, pred: str, ref: str) -> List[Dict[str, Any]]:
+    def _extract_entities_from_single_report(self, report: str) -> List[Dict[str, Any]]:
+        """Extract entities from a single report using the LLM."""
+        values = {"entity_categories": ALL_ENTITIES, "report": report}
+        entity_extraction_prompt = ENTITY_EXTRACTION_PROMPT.format(**values)
+        response = self.client.generate_structured_response(
+            messages=[{"role": "user", "content": entity_extraction_prompt}],
+            response_format=EntityExtraction,
+            model=self.model_name,
+        )
+        return response["entities"]
+
+    def _extract_entities(self, pred: str, ref: str) -> Tuple[List[str], List[str]]:
+        """Extract entities from predicted and reference reports using the LLM."""
+        try:
+            pred_entities = self._extract_entities_from_single_report(pred)
+            ref_entities = self._extract_entities_from_single_report(ref)
+            return [e["entity"] for e in pred_entities], [e["entity"] for e in ref_entities]
+        except Exception as e:
+            raise RuntimeError(f"Failed to extract entities: {str(e)}")
+
+    def _create_output_example(self, pred_entities: List[str], ref_entities: List[str]) -> List[Dict[str, Any]]:
+        """Create a template for the evaluation."""
+        output_example = []
+        all_extracted_entities = list(set(pred_entities + ref_entities))
+
+        for entity in all_extracted_entities:
+            in_pred = entity in pred_entities
+            in_ref = entity in ref_entities
+
+            if in_pred and in_ref:
+                presence = "TP"  # True Positive
+            elif not in_pred and in_ref:
+                presence = "FN"  # False Negative
+            elif in_pred and not in_ref:
+                presence = "FP"  # False Positive
+            else:  # not in_pred and not in_ref
+                presence = "TN"  # True Negative
+
+            output_example.append(
+                {
+                    "entity": entity,
+                    "presence": presence,
+                    "location": None,
+                    "severity": None,
+                    "comparison": None,
+                }
+            )
+        return output_example
+
+    def _evaluate_report(
+        self, pred: str, ref: str, all_extracted_entities: List[str], output_example: List[Dict[str, Any]]
+    ) -> List[Dict[str, Any]]:
         """Evaluate a predicted report against a reference report using the LLM.
 
         Args:
@@ -153,12 +194,21 @@ class SPECCXRMetric:
             List of evaluation results for each entity
         """
         values = {
-            "finding_category": FINDING_CATEGORIES,
-            "ddx_category": DDX_CATEGORIES,
             "ref_report": ref,
             "pred_report": pred,
+            "output_example": output_example,
         }
         evaluation_prompt = EVALUATION_PROMPT.format(**values)
+
+        class EntityStructure(BaseModel):
+            entity: Literal[tuple(all_extracted_entities)]
+            presence: Literal["TP", "FP", "TN", "FN"]
+            location: Literal["aligned", "not-aligned", "not-available"]
+            severity: Literal["aligned", "not-aligned", "not-available"]
+            comparison: Literal["adding-unmentioned-comparison", "missing-mentioned-comparison", "other"]
+
+        class ReportEval(BaseModel):
+            entities: List[EntityStructure]  # noqa: F821
 
         response = self.client.generate_structured_response(
             messages=[{"role": "user", "content": evaluation_prompt}], response_format=ReportEval, model=self.model_name
@@ -175,7 +225,10 @@ class SPECCXRMetric:
         Returns:
             Dictionary containing evaluation results and metadata
         """
-        evaluation_result = self._evaluate_report(pred, ref)
+        pred_entities, ref_entities = self._extract_entities(pred, ref)
+        output_example = self._create_output_example(pred_entities, ref_entities)
+        all_extracted_entities = list(set(pred_entities + ref_entities))
+        evaluation_result = self._evaluate_report(pred, ref, all_extracted_entities, output_example)
         processed_result = self.evaluation_processor.process_evaluation(pred, ref, evaluation_result)
 
         return {
@@ -183,6 +236,5 @@ class SPECCXRMetric:
             "ref_report": processed_result.ref_report,
             "evaluation_result": processed_result.evaluation_result,
             "error_counts": processed_result.error_counts,
-            "schema_validation_error": processed_result.schema_validation_error,
             "error_message": processed_result.error_message,
         }

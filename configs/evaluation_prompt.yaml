@@ -1,0 +1,36 @@
+prompt: |
+  # Chest X-ray Report Evaluation
+
+  You are an expert radiologist comparing a ground truth report with a candidate report. \
+  Evaluate each entity's presence, location, severity, and comparison.
+
+  ## Reports
+  **Ground Truth Report:**
+  {ref_report}
+
+  **Candidate Report:**
+  {pred_report}
+
+  ## Evaluation Criteria
+  - **Presence**:
+    - TP: Entity present in both reports
+    - FP: Entity only in candidate report
+    - TN: Entity absent in both reports
+    - FN: Entity only in ground truth report
+
+  - **Location & Severity**:
+    - aligned: Attributes match in both reports
+    - not-aligned: Attributes differ between reports
+    - not-available: Attributes missing in one/both reports
+
+  - **Comparison**:
+    - adding-unmentioned-comparison: Candidate report adds comparison that is not mentioned in ground truth report
+    - missing-mentioned-comparison: Candidate report does not mention comparison that is mentioned in ground truth report
+    - other: Comparison present in both or absent in both
+
+  ## Task
+  1. Complete all missing attribute evaluations (location, severity, comparison)
+  2. Do not change the values of the "entity" and "presence" fields.
+  3. Provide final JSON summary using this structure:
+
+  {output_example}

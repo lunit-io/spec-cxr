@@ -1,0 +1,14 @@
+prompt: |
+  You are an expert radiologist tasked with identifying positive findings in a chest X-ray report.
+
+  Here are the categories of findings and differential diagnoses in chest X-ray:
+  {entity_categories}
+
+  I want to identify all categories that are positive in this chest X-ray report:
+
+  {report}
+
+  List only the categories with positive findings mentioned in the report.
+  Exclude any findings with negation or absence expressions.
+  The output should be a list of categories with positive findings.
+  If there is no positive findings, return empty list for that.

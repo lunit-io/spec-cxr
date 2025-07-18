@@ -7,7 +7,8 @@ from pydantic import BaseModel
 
 # Prompt paths
 CONFIG_DIR = Path(__file__).parent.parent / "configs"
-PROMPT_PATH = CONFIG_DIR / "prompt.yaml"
+EVALUATION_PROMPT_PATH = CONFIG_DIR / "evaluation_prompt.yaml"
+ENTITY_EXTRACTION_PROMPT_PATH = CONFIG_DIR / "entity_extraction_prompt.yaml"
 FINDING_CATEGORIES_PATH = CONFIG_DIR / "finding.yaml"
 DDX_CATEGORIES_PATH = CONFIG_DIR / "ddx.yaml"
 
@@ -50,20 +51,15 @@ def load_ddx_categories(path: Path) -> List[str]:
 
 FINDING_CATEGORIES = load_finding_categories(FINDING_CATEGORIES_PATH)
 DDX_CATEGORIES = load_ddx_categories(DDX_CATEGORIES_PATH)
-
-entities = [*FINDING_CATEGORIES, *DDX_CATEGORIES]
-
-
-class EntityStructure(BaseModel):
-    entity: Literal[tuple(entities)]
-    presence: Literal["TP", "FP", "TN", "FN"]
-    location: Literal["aligned", "not-aligned", "not-available"]
-    severity: Literal["aligned", "not-aligned", "not-available"]
-    comparison: Literal["adding-unmentioned-comparison", "missing-mentioned-comparison", "other"]
+ALL_ENTITIES = [*FINDING_CATEGORIES, *DDX_CATEGORIES]
 
 
-class ReportEval(BaseModel):
-    entities: List[EntityStructure]  # noqa: F821
+class ExtractionStructure(BaseModel):
+    entity: Literal[tuple(ALL_ENTITIES)]
+
+
+class EntityExtraction(BaseModel):
+    entities: List[ExtractionStructure]
 
 
 def load_prompt(path: Path) -> str:
@@ -73,4 +69,5 @@ def load_prompt(path: Path) -> str:
 
 
 # Load prompts
-EVALUATION_PROMPT = load_prompt(PROMPT_PATH)
+EVALUATION_PROMPT = load_prompt(EVALUATION_PROMPT_PATH)
+ENTITY_EXTRACTION_PROMPT = load_prompt(ENTITY_EXTRACTION_PROMPT_PATH)
