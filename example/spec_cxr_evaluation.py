@@ -4,6 +4,9 @@ import os
 from typing import Any, Dict, List, Tuple
 
 import numpy as np
+import rootutils
+
+root = rootutils.setup_root(__file__, indicator=".project_root", pythonpath=True)
 
 from src.spec_cxr import SPECCXRMetric
 

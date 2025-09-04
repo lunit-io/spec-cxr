@@ -44,11 +44,6 @@ A Python-based evaluation tool for comparing predicted chest X-ray reports again
 
 Here's a simple script to evaluate two chest X-ray reports. Run this inside the Docker container:
 
-```bash
-# Inside the Docker container
-python example_usage.py
-```
-
 ```python
 from src.spec_cxr import SPECCXRMetric
 
@@ -81,104 +76,43 @@ for entity in evaluation_result["evaluation_result"]:
     print()
 ```
 
-### Advanced Usage
+### Expected Output
 
-#### Using Different Models
+```
+Evaluation Results:
+Error Counts: 4
 
-You can specify different models when initializing the evaluator:
+Detailed Evaluation:
+Entity: Enlarged Cardiac Contour
+  Presence: FP
+  Location: not-available
+  Severity: not-available
+  Comparison: other
 
-```python
-# Use GPT-4o (default)
-evaluator = SPECCXRMetric(model_name="gpt-4o")
+Entity: Rib Fracture
+  Presence: FN
+  Location: not-available
+  Severity: not-available
+  Comparison: missing-mentioned-comparison
 
-# Use Claude-3 Sonnet
-evaluator = SPECCXRMetric(model_name="claude-sonnet-4-20250514")
+Entity: Pneumothorax
+  Presence: TP
+  Location: not-aligned
+  Severity: aligned
+  Comparison: other
 ```
 
-#### Batch Evaluation
+### Entity Level Score
 
-For evaluating multiple report pairs:
-
-```python
-from src.spec_cxr import SPECCXRMetric
-
-evaluator = SPECCXRMetric()
-
-# List of report pairs
-report_pairs = [
-    (pred_report_1, ref_report_1),
-    (pred_report_2, ref_report_2),
-    # ... more pairs
-]
-
-results = []
-for pred, ref in report_pairs:
-    result = evaluator.evaluate(pred, ref)
-    results.append(result)
-
-    # Print summary for each evaluation
-    print(f"Report Pair {len(results)}:")
-    print(f"  Error Counts: {result['error_counts']}")
-    print(f"  Schema Validation Error: {result['schema_validation_error']}")
-    print()
-```
-
-## Evaluation Metrics
-
-The tool evaluates reports across several dimensions:
-
-### Finding Categories
-
-- **Presence**: True Positive (TP), False Positive (FP), True Negative (TN), False Negative (FN)
-- **Location**: Whether the finding location is correctly identified
-- **Severity**: Whether the severity assessment is accurate
-- **Comparison**: Whether comparison with previous studies is appropriate
-
-### Differential Diagnosis Categories
-
-- Similar evaluation metrics for differential diagnoses mentioned in the reports
-
-### Report Attributes
-
-- Overall report quality and completeness
-- Structured vs. unstructured format assessment
+Refer to `example/`.
 
 ## Configuration
 
-The tool uses configuration files located in the `configs/` directory:
+You can customize evaluation settings by modifying configuration files located in the `configs/` directory:
 
-- `prompt.yaml`: Contains the evaluation prompt template
+- `*_prompt.yaml`: Contains the prompt templates
 - `finding.yaml`: Defines finding categories for evaluation
 - `ddx.yaml`: Defines differential diagnosis categories
-
-## Error Handling
-
-The evaluation tool includes comprehensive error handling:
-
-- **API Errors**: Handles network issues and API rate limits
-- **Schema Validation**: Validates response structure from LLM
-- **Missing API Keys**: Clear error messages for configuration issues
-
-## Troubleshooting
-
-### Common Issues
-
-**Docker-related issues**:
-
-- **Container won't start**: Make sure Docker is running and you have sufficient permissions
-- **GPU not available**: Remove `--gpus all` flag if you don't have GPU support
-- **Port conflicts**: Change the port mapping (e.g., `-p 9000:8888`) if port 8888 is already in use
-
-**API-related issues**:
-
-- **Missing API key**: Ensure your `.env` file contains the correct API keys
-- **Rate limiting**: The tool handles rate limits automatically, but you may need to wait between requests
-- **Model not available**: Check that your API account has access to the specified model
-
-**Environment issues**:
-
-- **Dependencies not found**: Rebuild the Docker image with `docker build -t spec_cxr_environment .`
-- **Permission errors**: Make sure the mounted directory has proper permissions
 
 ## Dependencies
 
@@ -189,19 +123,3 @@ Key dependencies include:
 - `instructor==1.8.1`: Structured output generation
 - `pydantic>=2.8.0`: Data validation
 - `python-dotenv==0.21.0`: Environment variable management
-
-## Contributing
-
-1. Fork the repository
-2. Create a feature branch
-3. Make your changes
-4. Add tests if applicable
-5. Submit a pull request
-
-## License
-
-\[Add your license information here\]
-
-## Support
-
-For issues and questions, please open an issue on the repository or contact the development team.

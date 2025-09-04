@@ -1,4 +1,4 @@
-# SPEC-CXR Evaluation Script
+# How to compute entity-level scores
 
 This script computes macro F1 scores for each entity across multiple ground truth (GT) and prediction report pairs using the SPEC-CXR metric.
 
