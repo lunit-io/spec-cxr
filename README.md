@@ -62,7 +62,6 @@ evaluation_result = evaluator.evaluate(pred_report, ref_report)
 # Print the results
 print("Evaluation Results:")
 print(f"Error Counts: {evaluation_result['error_counts']}")
-print(f"Schema Validation Error: {evaluation_result['schema_validation_error']}")
 if evaluation_result["error_message"]:
     print(f"Error Message: {evaluation_result['error_message']}")
 
