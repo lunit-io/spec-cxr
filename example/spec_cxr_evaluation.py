@@ -36,34 +36,30 @@ def extract_binary_labels_from_evaluation(evaluation_result: List[Dict[str, Any]
     return binary_labels
 
 
-def calculate_metrics_for_entity(
-    gt_labels: Dict[str, Dict[str, str]], pred_labels: Dict[str, Dict[str, str]], entity: str
-) -> Dict[str, Any]:
-    """Calculate precision, recall, and F1 score for a specific entity."""
+def calculate_metrics_for_entity(labels: Dict[str, Dict[str, str]], entity: str) -> Dict[str, Any]:
+    """Calculate precision, recall, and F1 score for a specific entity.
+
+    The presence labels (TP/FP/FN/TN) already encode the relationship between
+    predicted and reference reports, so we directly count them:
+    - TP: entity present in both pred and ref
+    - FP: entity present in pred only
+    - FN: entity present in ref only
+    - TN: entity absent from both
+    """
     tp = fp = fn = tn = 0
 
-    # Make sure we're only comparing on images that have both GT and pred
-    common_case_ids = set(gt_labels.keys()) & set(pred_labels.keys())
-
-    for case_id in common_case_ids:
-        # Skip if entity is not in either GT or predictions
-        if entity not in gt_labels[case_id] or entity not in pred_labels[case_id]:
+    for case_id in labels:
+        presence = labels[case_id].get(entity)
+        if presence is None:
             continue
 
-        gt_val = gt_labels[case_id][entity]
-        pred_val = pred_labels[case_id][entity]
-
-        # Convert presence labels to binary
-        gt_binary = gt_val in ["TP", "FP"]  # True if entity is present in GT
-        pred_binary = pred_val in ["TP", "FP"]  # True if entity is present in prediction
-
-        if gt_binary and pred_binary:  # True positive
+        if presence == "TP":
             tp += 1
-        elif not gt_binary and pred_binary:  # False positive
+        elif presence == "FP":
             fp += 1
-        elif gt_binary and not pred_binary:  # False negative
+        elif presence == "FN":
             fn += 1
-        else:  # True negative
+        elif presence == "TN":
             tn += 1
 
     # Calculate metrics
@@ -94,9 +90,8 @@ def evaluate_spec_cxr_pairs(gt_data: List[Dict], pred_data: List[Dict], evaluato
     gt_reports = {item["case_id"]: item["report"] for item in gt_data}
     pred_reports = {item["case_id"]: item["report"] for item in pred_data}
 
-    # Evaluate each pair and extract binary labels
-    gt_labels = {}
-    pred_labels = {}
+    # Evaluate each pair and extract presence labels
+    labels = {}
     evaluation_errors = []
 
     common_case_ids = gt_ids & pred_ids
@@ -114,12 +109,8 @@ def evaluate_spec_cxr_pairs(gt_data: List[Dict], pred_data: List[Dict], evaluato
             # Evaluate using SPECCXRMetric
             evaluation_result = evaluator.evaluate(pred_report, gt_report)
 
-            # Extract binary labels from evaluation result
-            gt_binary_labels = extract_binary_labels_from_evaluation(evaluation_result["evaluation_result"])
-            pred_binary_labels = extract_binary_labels_from_evaluation(evaluation_result["evaluation_result"])
-
-            gt_labels[case_id] = gt_binary_labels
-            pred_labels[case_id] = pred_binary_labels
+            # Extract presence labels from evaluation result
+            labels[case_id] = extract_binary_labels_from_evaluation(evaluation_result["evaluation_result"])
 
         except Exception as e:
             print(f"Error evaluating case_id {case_id}: {str(e)}")
@@ -131,8 +122,8 @@ def evaluate_spec_cxr_pairs(gt_data: List[Dict], pred_data: List[Dict], evaluato
 
     # Find all unique entities
     all_entities = set()
-    for image_data in gt_labels.values():
-        all_entities.update(image_data.keys())
+    for case_labels in labels.values():
+        all_entities.update(case_labels.keys())
 
     # Calculate metrics for each entity
     results = {}
@@ -141,7 +132,7 @@ def evaluate_spec_cxr_pairs(gt_data: List[Dict], pred_data: List[Dict], evaluato
     entities_without_positives = []  # No positive cases
 
     for entity in all_entities:
-        metrics = calculate_metrics_for_entity(gt_labels, pred_labels, entity)
+        metrics = calculate_metrics_for_entity(labels, entity)
         results[entity] = metrics
 
         positive_count = metrics["tp"] + metrics["fn"]
