@@ -110,7 +110,7 @@ class OpenAIClient(BaseAPIClient):
                 call_params["reasoning_effort"] = reasoning_effort
 
             # Make API call
-            response = self.client.beta.chat.completions.parse(**call_params)
+            response = self.client.chat.completions.parse(**call_params)
 
             # Extract and validate response
             raw_response = response.choices[0].message.parsed
