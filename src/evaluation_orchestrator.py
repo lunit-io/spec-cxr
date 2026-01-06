@@ -41,7 +41,37 @@ class EvaluationOrchestrator:
 
         return gt_reports, pred_reports, common_study_ids
 
-    def evaluate_single_pair(self, pred_report: str, ref_report: str) -> Dict[str, str]:
+    def _aggregate_error_breakdowns(self, error_breakdowns: List[Dict[str, Any]]) -> Dict[str, Any]:
+        """Aggregate error breakdowns from multiple evaluations.
+
+        Args:
+            error_breakdowns: List of error breakdown dictionaries from individual evaluations
+
+        Returns:
+            Dictionary with aggregated error counts
+        """
+        aggregated = {
+            "total_errors": 0,
+            "error_breakdown": {"presence": {}, "location": {}, "severity": {}, "comparison": {}},
+        }
+
+        for breakdown in error_breakdowns:
+            # Add to total errors
+            aggregated["total_errors"] += breakdown.get("total_errors", 0)
+
+            # Aggregate error breakdown by category
+            for category, errors in breakdown.get("error_breakdown", {}).items():
+                if category not in aggregated["error_breakdown"]:
+                    aggregated["error_breakdown"][category] = {}
+
+                for error_type, count in errors.items():
+                    if error_type not in aggregated["error_breakdown"][category]:
+                        aggregated["error_breakdown"][category][error_type] = 0
+                    aggregated["error_breakdown"][category][error_type] += count
+
+        return aggregated
+
+    def evaluate_single_pair(self, pred_report: str, ref_report: str) -> Tuple[Dict[str, str], Dict[str, Any]]:
         """Evaluate a single prediction-reference report pair.
 
         Args:
@@ -49,13 +79,14 @@ class EvaluationOrchestrator:
             ref_report: Reference report text
 
         Returns:
-            Dictionary mapping entity names to presence labels
+            Tuple of (labels_dict, full_evaluation_result)
 
         Raises:
             Exception: If evaluation fails
         """
-        evaluation_result = self.evaluator.evaluate(pred_report, ref_report)
-        return self.metrics_calculator.extract_binary_labels_from_evaluation(evaluation_result["evaluation_result"])
+        report_level_result = self.evaluator.evaluate(pred_report, ref_report)
+        labels = self.metrics_calculator.extract_binary_labels_from_evaluation(report_level_result["evaluation_result"])
+        return labels, report_level_result
 
     def evaluate_all_pairs(self, gt_data: List[Dict], pred_data: List[Dict]) -> Dict[str, Any]:
         """Evaluate all prediction-reference pairs and calculate metrics.
@@ -73,6 +104,8 @@ class EvaluationOrchestrator:
         # Evaluate each pair and extract presence labels
         labels = {}
         evaluation_errors = []
+        all_error_breakdowns = []
+        report_level_error_counts = {}
 
         print(f"Evaluating {len(common_study_ids)} report pairs with {self.evaluator.model_name}...")
 
@@ -82,7 +115,19 @@ class EvaluationOrchestrator:
                 pred_report = pred_reports[study_id]
 
                 # Evaluate using SPECCXRMetric and extract labels
-                labels[study_id] = self.evaluate_single_pair(pred_report, gt_report)
+                labels[study_id], full_result = self.evaluate_single_pair(pred_report, gt_report)
+
+                # Collect error breakdown if available
+                if full_result.get("error_breakdown"):
+                    all_error_breakdowns.append(full_result["error_breakdown"])
+                    # Store per-pair error counts with reports and flattened structure
+                    error_breakdown = full_result.get("error_breakdown", {})
+                    report_level_error_counts[study_id] = {
+                        "gt_report": gt_report,
+                        "pred_report": pred_report,
+                        "total_errors": error_breakdown.get("total_errors", 0),
+                        "error_breakdown": error_breakdown.get("error_breakdown", {}),
+                    }
 
             except Exception as e:
                 print(f"Error evaluating study_id {study_id}: {str(e)}")
@@ -93,10 +138,22 @@ class EvaluationOrchestrator:
             print(f"Encountered {len(evaluation_errors)} evaluation errors")
 
         # Calculate all metrics
-        metrics_results = self.metrics_calculator.calculate_all_entity_metrics(labels)
+        metrics_results = {}
+        metrics_results["entity_level_evaluation_results"] = self.metrics_calculator.calculate_all_entity_metrics(
+            labels
+        )
 
         # Add evaluation errors to results
         metrics_results["evaluation_errors"] = evaluation_errors
+
+        # Aggregate error counts across all evaluations
+        if all_error_breakdowns:
+            aggregated_errors = self._aggregate_error_breakdowns(all_error_breakdowns)
+            metrics_results["aggregated_error_counts"] = aggregated_errors
+
+        # Add per-pair error counts
+        if report_level_error_counts:
+            metrics_results["report_level_error_counts"] = report_level_error_counts
 
         return metrics_results
 

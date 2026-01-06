@@ -13,9 +13,6 @@ def main():
     parser = argparse.ArgumentParser(description="Evaluate SPEC-CXR predictions against ground truth")
     parser.add_argument("--gt", required=True, help="Path to ground truth JSON file")
     parser.add_argument("--pred", required=True, help="Path to predictions JSON file")
-    parser.add_argument(
-        "--output", default="evaluation_results.json", help="File name to save detailed results as JSON"
-    )
     parser.add_argument("--model", default="gpt-4o", help="Model to use for evaluation (default: gpt-4o)")
 
     args = parser.parse_args()
@@ -32,12 +29,19 @@ def main():
 
     # Format and print results
     formatter = ResultsFormatter()
-    formatter.print_complete_results(results)
+    formatter.print_complete_results(results["entity_level_evaluation_results"])
 
-    # Save detailed results
-    if args.output:
-        output_path = f"outputs/{args.output}"
-        formatter.save_results_to_json(results, output_path)
+    # Save entity-level evaluation results
+    entity_level_path = "outputs/entity_level_evaluation_results.json"
+    formatter.save_results_to_json(results["entity_level_evaluation_results"], entity_level_path)
+
+    # Save entity-level results to CSV
+    entity_level_csv_path = "outputs/entity_level_evaluation_results.csv"
+    formatter.save_results_to_csv(results["entity_level_evaluation_results"], entity_level_csv_path)
+
+    # Save report-level error counts
+    report_level_path = "outputs/report_level_error_counts.json"
+    formatter.save_results_to_json(results["report_level_error_counts"], report_level_path)
 
 
 if __name__ == "__main__":

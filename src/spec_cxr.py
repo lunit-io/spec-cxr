@@ -25,6 +25,7 @@ class EvaluationResult:
     ref_report: str
     evaluation_result: List[Dict[str, Any]]
     error_counts: Optional[int] = None
+    error_breakdown: Optional[Dict[str, Any]] = None
     error_message: Optional[str] = None
 
 
@@ -86,6 +87,16 @@ class ErrorCounter:
         """Calculate total number of errors across all categories."""
         return sum(sum(counts.values()) for counts in self.error_types.values())
 
+    def get_error_breakdown(self) -> Dict[str, Any]:
+        """Get detailed breakdown of error counts by category.
+
+        Returns:
+            Dictionary containing error counts by category and type
+        """
+        import copy
+
+        return {"total_errors": self._get_total_errors(), "error_breakdown": copy.deepcopy(self.error_types)}
+
 
 class EvaluationProcessor:
     """Handles the processing and validation of evaluation results."""
@@ -102,6 +113,7 @@ class EvaluationProcessor:
             filtered_result = self._remove_true_negatives(evaluation_result)
             result.evaluation_result = filtered_result
             result.error_counts = self.error_counter.count_errors(filtered_result)
+            result.error_breakdown = self.error_counter.get_error_breakdown()
 
         except Exception as e:
             result.error_message = str(e)
@@ -236,5 +248,6 @@ class SPECCXRMetric:
             "ref_report": processed_result.ref_report,
             "evaluation_result": processed_result.evaluation_result,
             "error_counts": processed_result.error_counts,
+            "error_breakdown": processed_result.error_breakdown,
             "error_message": processed_result.error_message,
         }
