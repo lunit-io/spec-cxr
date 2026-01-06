@@ -1,4 +1,5 @@
 import argparse
+
 import rootutils
 
 root = rootutils.setup_root(__file__, indicator=".project_root", pythonpath=True)

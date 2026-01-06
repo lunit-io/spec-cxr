@@ -6,10 +6,4 @@ from .metrics_calculator import MetricsCalculator
 from .results_formatter import ResultsFormatter
 from .spec_cxr import SPECCXRMetric
 
-__all__ = [
-    "DataLoader",
-    "EvaluationOrchestrator", 
-    "MetricsCalculator",
-    "ResultsFormatter",
-    "SPECCXRMetric"
-]
+__all__ = ["DataLoader", "EvaluationOrchestrator", "MetricsCalculator", "ResultsFormatter", "SPECCXRMetric"]
