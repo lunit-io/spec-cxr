@@ -1,6 +1,6 @@
 # SPEC-CXR Evaluation Tool
 
-A Python-based evaluation tool for comparing predicted chest X-ray reports against reference reports using Large Language Models (LLMs). This tool provides structured evaluation of medical findings, differential diagnoses, and report quality.
+A Python-based evaluation tool for comparing generated chest X-ray reports against reference reports using Large Language Models (LLMs). This tool provides structured evaluation of medical findings and differential diagnoses.
 
 ## Prerequisites
 
@@ -22,12 +22,13 @@ A Python-based evaluation tool for comparing predicted chest X-ray reports again
    docker build -t spec_cxr_environment .
    ```
 
-3. **Set up environment variables**:
+3. **Set up environment variables in `.env` file**:
 
    ```bash
+   cp .env.example .env
+
    # For OpenAI models (gpt-4o, o3-mini, etc.)
    OPENAI_API_KEY=your_openai_api_key_here
-
    # For Anthropic models (claude-sonnet-4, etc.)
    ANTHROPIC_API_KEY=your_anthropic_api_key_here
    ```
@@ -42,7 +43,7 @@ A Python-based evaluation tool for comparing predicted chest X-ray reports again
 
 ### Basic Example
 
-Here's a simple script to evaluate two chest X-ray reports. Run this inside the Docker container:
+Here's a simple script to evaluate a single pair of two chest X-ray reports. Run this inside the Docker container:
 
 ```python
 from src.spec_cxr import SPECCXRMetric
@@ -75,7 +76,7 @@ for entity in evaluation_result["evaluation_result"]:
     print()
 ```
 
-### Expected Output
+#### Expected Output (details can vary depending on the model)
 
 ```
 Evaluation Results:
@@ -101,9 +102,58 @@ Entity: Pneumothorax
   Comparison: other
 ```
 
-### Entity Level Score
+### Batch Evaluation with `run_evaluation.py`
 
-Refer to `example/`.
+For evaluating multiple report pairs from JSON files, use the `run_evaluation.py` script:
+
+```bash
+python run_evaluation.py --gt path/to/ground_truth.json --pred path/to/predictions.json --model gpt-4o
+```
+
+#### Parameters
+
+- `--gt` (required): Path to the ground truth JSON file containing reference reports
+- `--pred` (required): Path to the predictions JSON file containing generated reports to evaluate
+- `--model` (optional): Model to use for evaluation (default: `gpt-4o`)
+  - Supported models: `gpt-4o`, `o3-mini`, `claude-sonnet-4`, etc.
+
+#### Input File Format
+
+Both ground truth and prediction files should be JSON files with the following structure:
+
+```json
+[
+  {
+    "study_id": "study_001",
+    "report": "Chest X-ray report text here..."
+  },
+  {
+    "study_id": "study_002",
+    "report": "Another chest X-ray report..."
+  }
+]
+```
+
+#### Output Files
+
+The script generates several output files in the `outputs/` directory:
+
+- `entity_level_evaluation_results.json`: Detailed entity-level evaluation results
+- `entity_level_evaluation_results.csv`: Same results in CSV format for analysis
+- `report_level_error_counts.json`: Summary of error counts per report
+
+#### Example Usage
+
+```bash
+# Evaluate with default GPT-4o model
+python run_evaluation.py --gt data/ground_truth.json --pred data/my_predictions.json
+
+# Evaluate with Claude Sonnet 4
+python run_evaluation.py --gt data/ground_truth.json --pred data/my_predictions.json --model claude-sonnet-4
+
+# Evaluate with o3-mini model
+python run_evaluation.py --gt data/ground_truth.json --pred data/my_predictions.json --model o3-mini
+```
 
 ## Configuration
 
@@ -112,13 +162,3 @@ You can customize evaluation settings by modifying configuration files located i
 - `*_prompt.yaml`: Contains the prompt templates
 - `finding.yaml`: Defines finding categories for evaluation
 - `ddx.yaml`: Defines differential diagnosis categories
-
-## Dependencies
-
-Key dependencies include:
-
-- `openai>=1.52.0`: OpenAI API client
-- `anthropic==0.51.0`: Anthropic API client
-- `instructor==1.8.1`: Structured output generation
-- `pydantic>=2.8.0`: Data validation
-- `python-dotenv==0.21.0`: Environment variable management
