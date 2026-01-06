@@ -1,7 +1,7 @@
 # Use Python 3.9 slim image as base
 FROM python:3.9-slim
 
-WORKDIR /workspace
+WORKDIR /workspace/spec-cxr
 
 # Install linux packages
 RUN apt-get update && apt-get install -y gnupg

@@ -36,7 +36,7 @@ A Python-based evaluation tool for comparing generated chest X-ray reports again
 4. **Run the Docker container**:
 
    ```bash
-   docker run -it -v $(pwd):/workspace -p 8888:8888 --gpus all --ipc host --name spec_cxr spec_cxr_environment:latest
+   docker run -it -v $(pwd):/workspace/spec-cxr -p 8888:8888 --gpus all --ipc host --name spec_cxr spec_cxr_environment:latest
    ```
 
 ## Usage
