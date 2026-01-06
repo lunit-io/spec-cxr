@@ -1,9 +1,49 @@
+import multiprocessing as mp
 from typing import Any, Dict, List, Tuple
 
 import tqdm
 
 from .metrics_calculator import MetricsCalculator
 from .spec_cxr import SPECCXRMetric
+
+# Global worker instances to avoid recreation overhead
+_worker_evaluator = None
+_worker_metrics_calculator = None
+
+
+def _initialize_worker(model_name: str):
+    """Initialize worker with evaluator and metrics calculator instances.
+
+    Args:
+        model_name: Name of the model to use for evaluation
+    """
+    global _worker_evaluator, _worker_metrics_calculator
+    _worker_evaluator = SPECCXRMetric(model_name=model_name)
+    _worker_metrics_calculator = MetricsCalculator()
+
+
+def _evaluate_single_study_worker(args: Tuple[str, str, str]) -> Tuple[str, Dict[str, Any]]:
+    """Worker function for multiprocessing evaluation of a single study.
+
+    Args:
+        args: Tuple of (study_id, pred_report, gt_report)
+
+    Returns:
+        Tuple of (study_id, result_dict) where result_dict contains labels and full_result
+    """
+    study_id, pred_report, gt_report = args
+
+    try:
+        # Use pre-initialized instances
+        report_level_result = _worker_evaluator.evaluate(pred_report, gt_report)
+        labels = _worker_metrics_calculator.extract_binary_labels_from_evaluation(
+            report_level_result["evaluation_result"]
+        )
+
+        return study_id, {"success": True, "labels": labels, "full_result": report_level_result, "error": None}
+
+    except Exception as e:
+        return study_id, {"success": False, "labels": None, "full_result": None, "error": str(e)}
 
 
 class EvaluationOrchestrator:
@@ -40,6 +80,46 @@ class EvaluationOrchestrator:
         common_study_ids = gt_ids & pred_ids
 
         return gt_reports, pred_reports, common_study_ids
+
+    def _process_evaluation_results(
+        self, results: List[Tuple[str, Dict[str, Any]]], gt_reports: Dict[str, str], pred_reports: Dict[str, str]
+    ) -> Tuple[Dict[str, Dict[str, str]], List[Tuple[str, str]], List[Dict[str, Any]], Dict[str, Any]]:
+        """Process evaluation results and extract labels, errors, and breakdowns.
+
+        Args:
+            results: List of (study_id, result_dict) tuples from evaluation
+            gt_reports: Mapping of study_id to ground truth reports
+            pred_reports: Mapping of study_id to prediction reports
+
+        Returns:
+            Tuple of (labels, evaluation_errors, all_error_breakdowns, report_level_error_counts)
+        """
+        labels = {}
+        evaluation_errors = []
+        all_error_breakdowns = []
+        report_level_error_counts = {}
+
+        for study_id, result in results:
+            if result["success"]:
+                labels[study_id] = result["labels"]
+                full_result = result["full_result"]
+
+                # Collect error breakdown if available
+                if full_result.get("error_breakdown"):
+                    all_error_breakdowns.append(full_result["error_breakdown"])
+                    # Store per-pair error counts with reports and flattened structure
+                    error_breakdown = full_result.get("error_breakdown", {})
+                    report_level_error_counts[study_id] = {
+                        "gt_report": gt_reports[study_id],
+                        "pred_report": pred_reports[study_id],
+                        "total_errors": error_breakdown.get("total_errors", 0),
+                        "error_breakdown": error_breakdown.get("error_breakdown", {}),
+                    }
+            else:
+                print(f"Error evaluating study_id {study_id}: {result['error']}")
+                evaluation_errors.append((study_id, result["error"]))
+
+        return labels, evaluation_errors, all_error_breakdowns, report_level_error_counts
 
     def _aggregate_error_breakdowns(self, error_breakdowns: List[Dict[str, Any]]) -> Dict[str, Any]:
         """Aggregate error breakdowns from multiple evaluations.
@@ -88,12 +168,15 @@ class EvaluationOrchestrator:
         labels = self.metrics_calculator.extract_binary_labels_from_evaluation(report_level_result["evaluation_result"])
         return labels, report_level_result
 
-    def evaluate_all_pairs(self, gt_data: List[Dict], pred_data: List[Dict]) -> Dict[str, Any]:
-        """Evaluate all prediction-reference pairs and calculate metrics.
+    def evaluate_all_pairs(
+        self, gt_data: List[Dict], pred_data: List[Dict], num_processes: int = None
+    ) -> Dict[str, Any]:
+        """Evaluate all prediction-reference pairs and calculate metrics using multiprocessing.
 
         Args:
             gt_data: Ground truth data
             pred_data: Prediction data
+            num_processes: Number of processes to use. If None, uses CPU count.
 
         Returns:
             Complete evaluation results including metrics and error information
@@ -101,38 +184,39 @@ class EvaluationOrchestrator:
         # Prepare data mappings
         gt_reports, pred_reports, common_study_ids = self.prepare_data_mappings(gt_data, pred_data)
 
-        # Evaluate each pair and extract presence labels
-        labels = {}
-        evaluation_errors = []
-        all_error_breakdowns = []
-        report_level_error_counts = {}
-
         print(f"Evaluating {len(common_study_ids)} report pairs with {self.evaluator.model_name}...")
 
-        for study_id in tqdm.tqdm(common_study_ids):
-            try:
-                gt_report = gt_reports[study_id]
-                pred_report = pred_reports[study_id]
+        # Run evaluations using multiprocessing or sequential processing
+        if num_processes is not None:
+            # Multiprocessing
+            worker_args = [(study_id, pred_reports[study_id], gt_reports[study_id]) for study_id in common_study_ids]
 
-                # Evaluate using SPECCXRMetric and extract labels
-                labels[study_id], full_result = self.evaluate_single_pair(pred_report, gt_report)
+            with mp.Pool(
+                processes=num_processes, initializer=_initialize_worker, initargs=(self.evaluator.model_name,)
+            ) as pool:
+                results = list(
+                    tqdm.tqdm(
+                        pool.imap(_evaluate_single_study_worker, worker_args),
+                        total=len(worker_args),
+                        desc="Evaluating reports",
+                    )
+                )
+        else:
+            # Sequential processing
+            results = []
+            for study_id in tqdm.tqdm(common_study_ids, desc="Evaluating reports"):
+                try:
+                    result = self.evaluate_single_pair(pred_reports[study_id], gt_reports[study_id])
+                    results.append(
+                        (study_id, {"success": True, "labels": result[0], "full_result": result[1], "error": None})
+                    )
+                except Exception as e:
+                    results.append((study_id, {"success": False, "labels": None, "full_result": None, "error": str(e)}))
 
-                # Collect error breakdown if available
-                if full_result.get("error_breakdown"):
-                    all_error_breakdowns.append(full_result["error_breakdown"])
-                    # Store per-pair error counts with reports and flattened structure
-                    error_breakdown = full_result.get("error_breakdown", {})
-                    report_level_error_counts[study_id] = {
-                        "gt_report": gt_report,
-                        "pred_report": pred_report,
-                        "total_errors": error_breakdown.get("total_errors", 0),
-                        "error_breakdown": error_breakdown.get("error_breakdown", {}),
-                    }
-
-            except Exception as e:
-                print(f"Error evaluating study_id {study_id}: {str(e)}")
-                evaluation_errors.append((study_id, str(e)))
-                continue
+        # Process results using shared logic
+        labels, evaluation_errors, all_error_breakdowns, report_level_error_counts = self._process_evaluation_results(
+            results, gt_reports, pred_reports
+        )
 
         if evaluation_errors:
             print(f"Encountered {len(evaluation_errors)} evaluation errors")
@@ -157,12 +241,15 @@ class EvaluationOrchestrator:
 
         return metrics_results
 
-    def evaluate_with_data_validation(self, gt_data: List[Dict], pred_data: List[Dict]) -> Dict[str, Any]:
+    def evaluate_with_data_validation(
+        self, gt_data: List[Dict], pred_data: List[Dict], num_processes: int = None
+    ) -> Dict[str, Any]:
         """Evaluate with data validation and consistency checks.
 
         Args:
             gt_data: Ground truth data
             pred_data: Prediction data
+            num_processes: Number of processes to use. If multiprocessing is enabled, uses CPU count - 1.
 
         Returns:
             Complete evaluation results
@@ -182,4 +269,4 @@ class EvaluationOrchestrator:
             print(f"Warning: {len(missing_in_gt)} study_ids in predictions are missing in ground truth")
 
         # Perform evaluation
-        return self.evaluate_all_pairs(gt_data, pred_data)
+        return self.evaluate_all_pairs(gt_data, pred_data, num_processes=num_processes)

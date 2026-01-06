@@ -1,4 +1,5 @@
 import argparse
+import multiprocessing as mp
 
 import rootutils
 
@@ -14,6 +15,7 @@ def main():
     parser.add_argument("--gt", required=True, help="Path to ground truth JSON file")
     parser.add_argument("--pred", required=True, help="Path to predictions JSON file")
     parser.add_argument("--model", default="gpt-4o", help="Model to use for evaluation (default: gpt-4o)")
+    parser.add_argument("--multiprocess", action="store_true", help="Enable multiprocessing for evaluation")
 
     args = parser.parse_args()
 
@@ -24,8 +26,11 @@ def main():
     # Initialize evaluation orchestrator
     orchestrator = EvaluationOrchestrator(model_name=args.model)
 
+    # Determine number of processes to use
+    num_processes = mp.cpu_count() - 1 if args.multiprocess else None
+
     # Evaluate all pairs
-    results = orchestrator.evaluate_with_data_validation(gt_data, pred_data)
+    results = orchestrator.evaluate_with_data_validation(gt_data, pred_data, num_processes=num_processes)
 
     # Format and print results
     formatter = ResultsFormatter()
