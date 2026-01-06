@@ -29,6 +29,7 @@ def load_data(gt_file: str, pred_file: str) -> Tuple[List[Dict], List[Dict]]:
 
     return gt_data, pred_data
 
+
 def extract_binary_labels_from_evaluation(evaluation_result: List[Dict[str, Any]]) -> Dict[str, str]:
     """Extract binary labels from SPECCXRMetric evaluation result Maps entity names to presence labels (TP, FP, TN,
     FN)"""
@@ -241,7 +242,9 @@ def main():
     parser = argparse.ArgumentParser(description="Evaluate SPEC-CXR predictions against ground truth")
     parser.add_argument("--gt", required=True, help="Path to ground truth JSON file")
     parser.add_argument("--pred", required=True, help="Path to predictions JSON file")
-    parser.add_argument("--output", default="evaluation_results.json", help="File name to save detailed results as JSON")
+    parser.add_argument(
+        "--output", default="evaluation_results.json", help="File name to save detailed results as JSON"
+    )
     parser.add_argument("--model", default="gpt-4o", help="Model to use for evaluation (default: gpt-4o)")
 
     args = parser.parse_args()
