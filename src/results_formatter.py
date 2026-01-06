@@ -1,5 +1,3 @@
-"""Results formatting and output utilities for SPEC-CXR evaluation."""
-
 import json
 import os
 from typing import Any, Dict

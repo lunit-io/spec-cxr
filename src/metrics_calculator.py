@@ -1,5 +1,3 @@
-"""Metrics calculation utilities for SPEC-CXR evaluation."""
-
 from typing import Any, Dict, List
 
 import numpy as np

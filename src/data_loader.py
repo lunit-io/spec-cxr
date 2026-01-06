@@ -1,5 +1,3 @@
-"""Data loading utilities for SPEC-CXR evaluation."""
-
 import json
 from typing import Dict, List, Tuple
 

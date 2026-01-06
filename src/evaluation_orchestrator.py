@@ -1,5 +1,3 @@
-"""Evaluation orchestration for SPEC-CXR metric evaluation."""
-
 from typing import Any, Dict, List, Tuple
 
 import tqdm
