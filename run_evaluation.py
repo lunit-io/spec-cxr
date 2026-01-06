@@ -5,6 +5,7 @@ from typing import Any, Dict, List, Tuple
 
 import numpy as np
 import rootutils
+import tqdm
 
 root = rootutils.setup_root(__file__, indicator=".project_root", pythonpath=True)
 
@@ -16,11 +17,15 @@ def load_data(gt_file: str, pred_file: str) -> Tuple[List[Dict], List[Dict]]:
     Load ground truth and prediction data from JSON files
     Expected format: list of dicts with 'case_id' and 'report' fields
     """
+    print(f"Loading ground truth data from {gt_file}")
     with open(gt_file) as f:
         gt_data = json.load(f)
+    print(f"Loaded {len(gt_data)} ground truth data")
 
+    print(f"Loading prediction data from {pred_file}")
     with open(pred_file) as f:
         pred_data = json.load(f)
+    print(f"Loaded {len(pred_data)} prediction data\n")
 
     return gt_data, pred_data
 
@@ -73,8 +78,8 @@ def calculate_metrics_for_entity(labels: Dict[str, Dict[str, str]], entity: str)
 def evaluate_spec_cxr_pairs(gt_data: List[Dict], pred_data: List[Dict], evaluator: SPECCXRMetric) -> Dict[str, Any]:
     """Evaluate predictions against ground truth using SPECCXRMetric."""
     # First, check that all case_ids match between GT and predictions
-    gt_ids = {item["case_id"] for item in gt_data}
-    pred_ids = {item["case_id"] for item in pred_data}
+    gt_ids = {item["study_id"] for item in gt_data}
+    pred_ids = {item["study_id"] for item in pred_data}
 
     # Check for mismatches
     missing_in_pred = gt_ids - pred_ids
@@ -87,34 +92,31 @@ def evaluate_spec_cxr_pairs(gt_data: List[Dict], pred_data: List[Dict], evaluato
         print(f"Warning: {len(missing_in_gt)} case_ids in predictions are missing in ground truth")
 
     # Create mapping from case_id to report
-    gt_reports = {item["case_id"]: item["report"] for item in gt_data}
-    pred_reports = {item["case_id"]: item["report"] for item in pred_data}
+    gt_reports = {item["study_id"]: item["report"] for item in gt_data}
+    pred_reports = {item["study_id"]: item["report"] for item in pred_data}
 
     # Evaluate each pair and extract presence labels
     labels = {}
     evaluation_errors = []
 
-    common_case_ids = gt_ids & pred_ids
+    common_study_ids = gt_ids & pred_ids
 
-    print(f"Evaluating {len(common_case_ids)} report pairs...")
+    print(f"Evaluating {len(common_study_ids)} report pairs with {evaluator.model_name}...")
 
-    for i, case_id in enumerate(common_case_ids):
-        if (i + 1) % 10 == 0:
-            print(f"Processed {i + 1}/{len(common_case_ids)} pairs...")
-
+    for study_id in tqdm.tqdm(common_study_ids):
         try:
-            gt_report = gt_reports[case_id]
-            pred_report = pred_reports[case_id]
+            gt_report = gt_reports[study_id]
+            pred_report = pred_reports[study_id]
 
             # Evaluate using SPECCXRMetric
             evaluation_result = evaluator.evaluate(pred_report, gt_report)
 
             # Extract presence labels from evaluation result
-            labels[case_id] = extract_binary_labels_from_evaluation(evaluation_result["evaluation_result"])
+            labels[study_id] = extract_binary_labels_from_evaluation(evaluation_result["evaluation_result"])
 
         except Exception as e:
-            print(f"Error evaluating case_id {case_id}: {str(e)}")
-            evaluation_errors.append((case_id, str(e)))
+            print(f"Error evaluating study_id {study_id}: {str(e)}")
+            evaluation_errors.append((study_id, str(e)))
             continue
 
     if evaluation_errors:
@@ -240,7 +242,9 @@ def main():
     parser = argparse.ArgumentParser(description="Evaluate SPEC-CXR predictions against ground truth")
     parser.add_argument("--gt", required=True, help="Path to ground truth JSON file")
     parser.add_argument("--pred", required=True, help="Path to predictions JSON file")
-    parser.add_argument("--output", help="Path to save detailed results as JSON (optional)")
+    parser.add_argument(
+        "--output", default="evaluation_results.json", help="File name to save detailed results as JSON"
+    )
     parser.add_argument("--model", default="gpt-4o", help="Model to use for evaluation (default: gpt-4o)")
 
     args = parser.parse_args()
@@ -259,10 +263,10 @@ def main():
 
     # Save detailed results
     if args.output:
-        os.makedirs(os.path.dirname(args.output), exist_ok=True)
-        with open(args.output, "w") as f:
+        os.makedirs(os.path.dirname("outputs/" + args.output), exist_ok=True)
+        with open("outputs/" + args.output, "w") as f:
             json.dump(results, f, indent=2)
-        print(f"Detailed results saved to {args.output}")
+        print(f"Detailed results saved to outputs/{args.output}")
 
 
 if __name__ == "__main__":
