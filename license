@@ -1,0 +1,106 @@
+LUNIT SOFTWARE LICENSE AGREEMENT
+
+This Lunit Software License Agreement (“Agreement”) is made as of the Effective Date (as defined below) between any individual or entity that Uses the Software (“Licensee”) and Lunit Inc., a company duly organized and existing under the laws of the Republic of Korea (“Korea”), having its principal place of business at 4-9 F, 374 Gangnam-daero, Gangnam-gu, Seoul, 06241, Korea (“Lunit” or “Licensor”) regarding the Use of the accompanying Software. Lunit and Licensee are referred to herein individually as “Party” and collectively as “Parties.”
+WHEREAS, the Agreement provide for, inter alia, the use of certain of Lunit’s Software by Licensee;
+WHEREAS, Licensee wishes to license the Software from Lunit, and Lunit wishes to license such Software to Licensee subject to the terms and conditions set forth in this Agreement.
+NOW, THEREFORE, in consideration of the promises and mutual covenants set forth herein, Licensee and Lunit hereby agree as follows:
+
+1. DEFINITIONS
+Unless otherwise defined herein, all capitalized terms used herein shall have the same meaning as set forth in the Agreement.
+1.01 Software
+“Software” means all Lunit-developed source code, object code, materials, documents, information, updates, upgrades and Lunit’s modifications thereof, related to and Used by Licensee from Lunit pursuant to this Agreement.
+
+1.02 Use or Using
+“Use” or “Using” means, with respect to the Software, any access to, download of, installation of, copying of, modification of, execution of, display of, performance of, distribution of, or other exercise of any rights in the Software, in whole or in part, whether directly or indirectly and whether for internal, commercial, non-commercial, research, or evaluation purposes.
+1.03 Effective Date
+“Effective Date” means the date on which Licensee first Uses the Software.
+1.04 Third Party
+“Third Party” means any individual or entity other than Lunit and Licensee.
+
+2. ACCEPTANCE BY USE
+BY DOWNLOADING, INSTALLING, COPYING, ACCESSING, OR OTHERWISE USING THE SOFTWARE, LICENSEE ACKNOWLEDGES THAT LICENSEE HAS READ, UNDERSTANDS, AND AGREES TO BE BOUND BY THE TERMS AND CONDITIONS OF THIS AGREEMENT. IF LICENSEE DOES NOT AGREE TO THIS AGREEMENT, LICENSEE MUST NOT DOWNLOAD, INSTALL, COPY, ACCESS, OR USE THE SOFTWARE.
+
+3. SCOPE OF AGREEMENT
+3.01 Grant of License
+Subject to the terms and conditions of this Agreement, Lunit grants Licensee a non-exclusive, non-transferable, revocable license to Use, copy, and modify the Software solely as expressly permitted under this Agreement.
+
+3.02 No License to Third-Party Data
+Nothing in this Agreement shall be construed as granting Licensee any rights, licenses, or access to any third-party datasets, including restricted datasets used in the development or evaluation of the Software.
+
+3.03 Scope of Use
+A. Non-Commercial Use Only.
+Licensee may not use the Software for any commercial purposes, including but not limited to, (i) training or fine-tuning models for commercial products or services; (ii) Using the Software to provide services to third parties for a fee; (iii) integrating the Software into a product that is sold or licensed; (iv) any other Use of the Software, whether direct or indirect, that is intended to generate, results in, or is reasonably expected to result in, commercial advantage, monetary compensation, revenue, fees, or other consideration of any kind. For clarity, any Use of the Software that is commercial in nature or that supports, enables, or is undertaken in connection with any commercial or revenue-generating activity is strictly prohibited.
+B. Not for Clinical Use.
+The Software is provided solely for research and evaluation purposes and is not intended for clinical use, medical diagnosis, patient management, or treatment decisions. Licensee shall not use, and shall not permit any third party to use, the Software to diagnose, treat, monitor, or manage any patient, or to support, inform, or guide clinical decision-making or patient care.
+C. Restricted Redistribution; Limited Research Collaboration Exception.
+Licensee may create derivative works of or modifications to the Software solely for Licensee’s internal, non-commercial research purposes. Except as expressly permitted below, Licensee shall not distribute, sublicense, disclose, make available, or otherwise share the Software, in whole or in part, with any Third Party.
+Licensee may only distribute the Software in its original, unmodified form, without any alterations, additions, or derivative modifications. Before sharing any part of the Software, the Licensee must inform the recipient that the Use of Software is subject to this Agreement. Once the recipient receives, accesses, or Uses any part of the Software, the recipient is automatically considered to have agreed to and be bound by this Agreement as a Licensee. The Licensee sharing the Software is responsible for making sure the recipient is aware of this Agreements and its terms and conditions.
+
+3.04 Public Availability
+The public availability of the Software does not grant Licensee any rights beyond those expressly granted under this Agreement.
+
+3.05 Compliance with Third-Party Data Use Agreements
+To the extent that Licensee independently obtains and uses any third-party datasets in connection with the Software, Licensee is solely responsible for obtaining all necessary rights and approvals and for complying with all applicable data use agreements, ethical approvals, and legal requirements governing such datasets.
+
+4. THIRD-PARTY DATASET DISCLAIMER
+The Software was developed and evaluated using certain third-party datasets, including but not limited to the MIMIC-CXR database, which are subject to separate data use agreements and access restrictions imposed by their respective Lunits.
+Such third-party datasets are NOT included in the Software and are NOT licensed to Licensee under this Agreement.
+
+5. ATTRIBUTION
+If Licensee Uses the Software, or any portion, modification, or derivative thereof, in any research, publication, presentation, or publicly available work, Licensee must provide appropriate attribution to Lunit. Such attribution must include a citation to the associated Lunit research paper identified in the repository README, or, if no paper is specified, a citation acknowledging Lunit as the source of the Software.
+
+6. OWNERSHIP; COPYRIGHT; RESERVATION OF RIGHTS
+
+6.01 Ownership
+As between the Parties, Lunit exclusively owns and retains all right, title, and interest in and to the Software, including all source code, object code, documentation, updates, upgrades, modifications, enhancements, and derivative works thereof, and all related intellectual property rights, including copyrights, whether registered or unregistered.
+6.02 No Transfer of Ownership
+Except for the limited license expressly granted under this Agreement, no rights, title, or interest in or to the Software are granted, assigned, or transferred to Licensee, whether by implication, estoppel, or otherwise. All rights not expressly granted are reserved by Lunit.
+6.03 Protection of Rights
+The Software is protected by applicable copyright and/or other applicable laws. Licensee shall not remove, alter, or obscure any copyright, proprietary, or attribution notices included in or accompanying the Software.
+6.04 Feedback and Contributions.
+Any feedback, suggestions, modifications, or derivative works created by Licensee based on or Use of the Software shall not affect Lunit’s ownership of the Software or any portion thereof.
+
+7. DISCLAIMER OF WARRANTY
+THE SOFTWARE IS PROVIDED “AS IS,” WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL LUNIT BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
+
+8. NO OBLIGATION TO MAINTAIN OR SUPPORT
+Lunit has no obligation to provide support, maintenance, updates, upgrades, or continued availability of the Software. Lunit may modify, suspend, or discontinue the Software at any time, in whole or in part, without notice. Without limitation, Lunit shall have no responsibility or liability for Licensee’s use, disclosure, publication, or distribution of any outputs, models, weights, or results generated using the Software, including any violations of third-party data use agreements.
+
+9. LIMITATION OF LIABILITY
+Licensee acknowledges and agrees that Licensee assumes any and all risk arising from or relating to the Use of the Software. Lunit shall have no liability of any kind for any damages, losses, costs, or claims arising out of or related to Licensee’s Use of the Software, including without limitation any direct, indirect, incidental, consequential, special, exemplary, or punitive damages, loss of data, loss of profits, business interruption, or personal injury, whether arising in contract, tort, strict liability, or otherwise.
+Without limiting the foregoing, Lunit does not assume and expressly disclaims any responsibility or liability for: (i) how the Software is used or implemented by Licensee or any Third Party; (ii) any results, outputs, conclusions, or decisions generated using the Software; or (iii) any use of the Software in violation of this Agreement or applicable laws or regulations.
+
+10. SUSPENSION AND TERMINATION
+Lunit may, at any time and in its sole discretion, with or without notice, suspend or terminate this Agreement and Licensee’s right to access or Use the Software, in whole or in part, for any reason or for no reason, including without limitation where Lunit determines, in its sole judgment, that continued Use of the Software is not appropriate.
+Upon any termination or suspension of this Agreement, or upon Lunit’s request, Licensee must immediately cease all Use of the Software and permanently delete or destroy the Software and all copies thereof, including any modifications, derivative works, outputs, or materials created using or derived from the Software, in any form (including source code, object code, data, models, or documentation).
+Lunit may also permanently block or restrict Licensee’s access to the Software or related repositories, systems, or distribution channels. Lunit is not required to demonstrate or prove any breach, misuse, or wrongdoing in order to exercise its rights under this Section.
+Termination or suspension under this Section shall not limit any other rights or remedies available to Lunit under this Agreement or applicable law.
+
+11. SEVERABILITY
+In the event any provision of this Agreement, or portion thereof, shall be deemed invalid or unenforceable by any court or governmental agency, such provision shall be enforced to the maximum extent permissible so as to give full effect to the intent of the Parties. All remaining provisions shall continue in full force and effect.
+
+12. ENTIRE AGREEMENT
+This Agreement constitutes the entire agreement between the Parties regarding the Software and supersedes all prior or contemporaneous understandings, communications, representations, or agreements, whether written or oral, relating to the Software.
+
+13. ASSIGNMENT
+Licensee may not assign, transfer, or delegate this Agreement or any rights or obligations hereunder, whether by operation of law or otherwise. Any attempted assignment in violation of this Section shall be null and void.
+
+14. INDEMNIFICATION
+Licensee is solely responsible for its Use of the Software. Licensee agrees to indemnify, defend, and hold harmless Lunit, its affiliates, and their respective officers, directors, employees, and agents from and against any and all claims, demands, actions, damages, losses, liabilities, penalties, fines, costs, and expenses, including reasonable attorneys’ fees, arising out of or relating to Licensee’s Use of the Software, Licensee’s violation of this Agreement, or Licensee’s violation of any applicable law or regulation.
+Lunit shall have no obligation to defend, indemnify, reimburse, or otherwise compensate Licensee for any claims, losses, damages, penalties, fines, costs, or expenses incurred by Licensee, even if such claims arise from or relate to the Software.
+
+15. GOVERNING LAW
+Except to the extent applicable law provides otherwise, this Agreement between Parties are governed by the federal laws of the United States of America and the laws of the State of California, without regard to conflict of law provisions. Any and all disputes and controversies arising out of or in connection with this Agreement shall be finally settled in a binding arbitration administered by the American Arbitration Association (“AAA”) in accordance with the arbitration rules for the time being in force, by three (3) arbitrators appointed by said rules. Each arbitrator shall be knowledgeable on the subject matter of this Agreement who is not employed by or has a financial relationship with a Party or any of its Representatives. The seat of the arbitration shall be Seoul, South Korea. The arbitration shall be conducted in English. The Parties agree that such judgment or award may be enforced in any court of competent jurisdiction.
+
+16. AMENDMENTS; UPDATES
+Lunit may modify, update, or amend this Agreement at any time, in its sole discretion, without prior notice to Licensee. Any such modification shall be effective upon posting or otherwise making the updated Agreement available with the Software. Licensee’s continued access to or Use of the Software after the Effective Date of any modification constitutes Licensee’s acceptance of the updated Agreement.
+If Licensee does not agree to any updated terms, Licensee must immediately cease all Use of the Software and comply with the deletion and destruction obligations set forth in Section 8 (Suspension and Termination), including permanently deleting or destroying the Software and all copies, modifications, derivative works, outputs, and materials created using or derived from the Software.
+
+17. TERM; CONTINUED EFFECT; TERMINATION BY CESSATION OF USE
+This Agreement becomes effective on the Effective Date and shall continue in full force and effect for so long as Licensee accesses, possesses, or Uses the Software, including where the Software or any portion thereof is stored, saved, cached, or retained on any system, device, or storage medium.
+Licensee may terminate this Agreement at any time by permanently ceasing all Use of the Software and fully complying with the deletion and destruction obligations set forth in Section 9 (Suspension and Termination), including deleting or destroying the Software and all copies, modifications, derivative works, outputs, and materials created using or derived from the Software.
+For clarity, merely discontinuing active execution of the Software does not terminate this Agreement if the Software or any derivative, output, or copy remains in Licensee’s possession or control.
+Termination of this Agreement shall not relieve Licensee of any obligations that by their nature are intended to survive termination.
+
+18. SURVIVAL
+Sections relating to ownership, attribution, disclaimers, limitation of liability, indemnification, governing law, dispute resolution, amendments, and termination shall survive expiration or termination of this Agreement.
