@@ -9,7 +9,6 @@ NOW, THEREFORE, in consideration of the promises and mutual covenants set forth 
 Unless otherwise defined herein, all capitalized terms used herein shall have the same meaning as set forth in the Agreement.
 1.01 Software
 “Software” means all Lunit-developed source code, object code, materials, documents, information, updates, upgrades and Lunit’s modifications thereof, related to and Used by Licensee from Lunit pursuant to this Agreement.
-
 1.02 Use or Using
 “Use” or “Using” means, with respect to the Software, any access to, download of, installation of, copying of, modification of, execution of, display of, performance of, distribution of, or other exercise of any rights in the Software, in whole or in part, whether directly or indirectly and whether for internal, commercial, non-commercial, research, or evaluation purposes.
 1.03 Effective Date
@@ -23,10 +22,8 @@ BY DOWNLOADING, INSTALLING, COPYING, ACCESSING, OR OTHERWISE USING THE SOFTWARE,
 3. SCOPE OF AGREEMENT
 3.01 Grant of License
 Subject to the terms and conditions of this Agreement, Lunit grants Licensee a non-exclusive, non-transferable, revocable license to Use, copy, and modify the Software solely as expressly permitted under this Agreement.
-
 3.02 No License to Third-Party Data
 Nothing in this Agreement shall be construed as granting Licensee any rights, licenses, or access to any third-party datasets, including restricted datasets used in the development or evaluation of the Software.
-
 3.03 Scope of Use
 A. Non-Commercial Use Only.
 Licensee may not use the Software for any commercial purposes, including but not limited to, (i) training or fine-tuning models for commercial products or services; (ii) Using the Software to provide services to third parties for a fee; (iii) integrating the Software into a product that is sold or licensed; (iv) any other Use of the Software, whether direct or indirect, that is intended to generate, results in, or is reasonably expected to result in, commercial advantage, monetary compensation, revenue, fees, or other consideration of any kind. For clarity, any Use of the Software that is commercial in nature or that supports, enables, or is undertaken in connection with any commercial or revenue-generating activity is strictly prohibited.
@@ -35,10 +32,8 @@ The Software is provided solely for research and evaluation purposes and is not 
 C. Restricted Redistribution; Limited Research Collaboration Exception.
 Licensee may create derivative works of or modifications to the Software solely for Licensee’s internal, non-commercial research purposes. Except as expressly permitted below, Licensee shall not distribute, sublicense, disclose, make available, or otherwise share the Software, in whole or in part, with any Third Party.
 Licensee may only distribute the Software in its original, unmodified form, without any alterations, additions, or derivative modifications. Before sharing any part of the Software, the Licensee must inform the recipient that the Use of Software is subject to this Agreement. Once the recipient receives, accesses, or Uses any part of the Software, the recipient is automatically considered to have agreed to and be bound by this Agreement as a Licensee. The Licensee sharing the Software is responsible for making sure the recipient is aware of this Agreements and its terms and conditions.
-
 3.04 Public Availability
 The public availability of the Software does not grant Licensee any rights beyond those expressly granted under this Agreement.
-
 3.05 Compliance with Third-Party Data Use Agreements
 To the extent that Licensee independently obtains and uses any third-party datasets in connection with the Software, Licensee is solely responsible for obtaining all necessary rights and approvals and for complying with all applicable data use agreements, ethical approvals, and legal requirements governing such datasets.
 
@@ -50,7 +45,6 @@ Such third-party datasets are NOT included in the Software and are NOT licensed 
 If Licensee Uses the Software, or any portion, modification, or derivative thereof, in any research, publication, presentation, or publicly available work, Licensee must provide appropriate attribution to Lunit. Such attribution must include a citation to the associated Lunit research paper identified in the repository README, or, if no paper is specified, a citation acknowledging Lunit as the source of the Software.
 
 6. OWNERSHIP; COPYRIGHT; RESERVATION OF RIGHTS
-
 6.01 Ownership
 As between the Parties, Lunit exclusively owns and retains all right, title, and interest in and to the Software, including all source code, object code, documentation, updates, upgrades, modifications, enhancements, and derivative works thereof, and all related intellectual property rights, including copyrights, whether registered or unregistered.
 6.02 No Transfer of Ownership
