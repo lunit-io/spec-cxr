@@ -115,8 +115,9 @@ Such third-party datasets are NOT included in the Software and are NOT licensed 
 
 If Licensee Uses the Software, or any portion, modification, or derivative thereof, in any research, publication,
 presentation, or publicly available work, Licensee must provide appropriate attribution to Lunit. Such attribution
-must include a citation to the associated Lunit research paper identified in the repository README, or, if no
-paper is specified, a citation acknowledging Lunit as the source of the Software.
+must include a citation to the associated Lunit research paper identified in the repository README (please see
+https://github.com/lunit-io/spec-cxr/blob/main/README.md), or, if no paper is specified, a citation acknowledging
+Lunit as the source of the Software.
 
    6. OWNERSHIP; COPYRIGHT; RESERVATION OF RIGHTS
 
@@ -175,31 +176,32 @@ applicable laws or regulations.
 
 Lunit may, at any time and in its sole discretion, with or without notice, suspend or terminate this Agreement and
 Licensee’s right to access or Use the Software, in whole or in part, for any reason or for no reason, including
-without limitation where Lunit determines, in its sole judgment, that continued Use of the Software is not appropriate.
+without limitation where Lunit determines, in its sole judgment, that continued Use of the Software is not
+appropriate.
 
 Upon any termination or suspension of this Agreement, or upon Lunit’s request, Licensee must immediately cease all
-Use of the Software and permanently delete or destroy the Software and all copies thereof, including any modifications,
-derivative works, outputs, or materials created using or derived from the Software, in any form (including source code,
-object code, data, models, or documentation).
+Use of the Software and permanently delete or destroy the Software and all copies thereof, including any
+modifications, derivative works, outputs, or materials created using or derived from the Software, in any form
+(including source code, object code, data, models, or documentation).
 
 Lunit may also permanently block or restrict Licensee’s access to the Software or related repositories, systems, or
 distribution channels. Lunit is not required to demonstrate or prove any breach, misuse, or wrongdoing in order to
 exercise its rights under this Section.
 
-Termination or suspension under this Section shall not limit any other rights or remedies available to Lunit under this
-Agreement or applicable law.
+Termination or suspension under this Section shall not limit any other rights or remedies available to Lunit under
+this Agreement or applicable law.
 
    11. SEVERABILITY
 
-In the event any provision of this Agreement, or portion thereof, shall be deemed invalid or unenforceable by any court
-or governmental agency, such provision shall be enforced to the maximum extent permissible so as to give full effect to
-the intent of the Parties. All remaining provisions shall continue in full force and effect.
+In the event any provision of this Agreement, or portion thereof, shall be deemed invalid or unenforceable by any
+court or governmental agency, such provision shall be enforced to the maximum extent permissible so as to give
+full effect to the intent of the Parties. All remaining provisions shall continue in full force and effect.
 
    12. ENTIRE AGREEMENT
 
-This Agreement constitutes the entire agreement between the Parties regarding the Software and supersedes all prior or
-contemporaneous understandings, communications, representations, or agreements, whether written or oral, relating to the
-Software.
+This Agreement constitutes the entire agreement between the Parties regarding the Software and supersedes all prior
+or contemporaneous understandings, communications, representations, or agreements, whether written or oral, relating
+to the Software.
 
    13. ASSIGNMENT
 
@@ -208,51 +210,56 @@ operation of law or otherwise. Any attempted assignment in violation of this Sec
 
    14. INDEMNIFICATION
 
-Licensee is solely responsible for its Use of the Software. Licensee agrees to indemnify, defend, and hold harmless Lunit,
-its affiliates, and their respective officers, directors, employees, and agents from and against any and all claims,
-demands, actions, damages, losses, liabilities, penalties, fines, costs, and expenses, including reasonable attorneys’
-fees, arising out of or relating to Licensee’s Use of the Software, Licensee’s violation of this Agreement, or Licensee’s
-violation of any applicable law or regulation.
+Licensee is solely responsible for its Use of the Software. Licensee agrees to indemnify, defend, and hold harmless
+Lunit, its affiliates, and their respective officers, directors, employees, and agents from and against any and all
+claims, demands, actions, damages, losses, liabilities, penalties, fines, costs, and expenses, including reasonable
+attorneys’ fees, arising out of or relating to Licensee’s Use of the Software, Licensee’s violation of this Agreement,
+or Licensee’s violation of any applicable law or regulation.
 
-Lunit shall have no obligation to defend, indemnify, reimburse, or otherwise compensate Licensee for any claims, losses,
-damages, penalties, fines, costs, or expenses incurred by Licensee, even if such claims arise from or relate to the Software.
+Lunit shall have no obligation to defend, indemnify, reimburse, or otherwise compensate Licensee for any claims,
+losses, damages, penalties, fines, costs, or expenses incurred by Licensee, even if such claims arise from or relate
+to the Software.
 
    15. GOVERNING LAW
-Except to the extent applicable law provides otherwise, this Agreement between Parties are governed by the federal laws of
-the United States of America and the laws of the State of California, without regard to conflict of law provisions. Any and
-all disputes and controversies arising out of or in connection with this Agreement shall be finally settled in a binding
-arbitration administered by the American Arbitration Association (“AAA”) in accordance with the arbitration rules for the
-time being in force, by three (3) arbitrators appointed by said rules. Each arbitrator shall be knowledgeable on the subject
-matter of this Agreement who is not employed by or has a financial relationship with a Party or any of its Representatives.
-The seat of the arbitration shall be Seoul, South Korea. The arbitration shall be conducted in English. The Parties agree
-that such judgment or award may be enforced in any court of competent jurisdiction.
+Except to the extent applicable law provides otherwise, this Agreement between Parties are governed by the federal
+laws of the United States of America and the laws of the State of California, without regard to conflict of law
+provisions. Any and all disputes and controversies arising out of or in connection with this Agreement shall be
+finally settled in a binding arbitration administered by the American Arbitration Association (“AAA”) in accordance
+with the arbitration rules for the time being in force, by three (3) arbitrators appointed by said rules. Each
+arbitrator shall be knowledgeable on the subject matter of this Agreement who is not employed by or has a financial
+relationship with a Party or any of its Representatives. The seat of the arbitration shall be Seoul, South Korea.
+The arbitration shall be conducted in English. The Parties agree that such judgment or award may be enforced in any
+court of competent jurisdiction.
 
    16. AMENDMENTS; UPDATES
-Lunit may modify, update, or amend this Agreement at any time, in its sole discretion, without prior notice to Licensee. Any
-such modification shall be effective upon posting or otherwise making the updated Agreement available with the Software.
-Licensee’s continued access to or Use of the Software after the Effective Date of any modification constitutes Licensee’s
+Lunit may modify, update, or amend this Agreement at any time, in its sole discretion, without prior notice to
+Licensee. Any such modification shall be effective upon posting or otherwise making the updated Agreement available
+with the Software. Licensee’s continued access to or Use of the Software after the Effective Date of any modification
+ constitutes Licensee’s
 acceptance of the updated Agreement.
 
-If Licensee does not agree to any updated terms, Licensee must immediately cease all Use of the Software and comply with the
-deletion and destruction obligations set forth in Section 8 (Suspension and Termination), including permanently deleting or
-destroying the Software and all copies, modifications, derivative works, outputs, and materials created using or derived
-from the Software.
+If Licensee does not agree to any updated terms, Licensee must immediately cease all Use of the Software and comply
+with the deletion and destruction obligations set forth in Section 8 (Suspension and Termination), including
+permanently deleting or destroying the Software and all copies, modifications, derivative works, outputs, and
+materials created using or derived from the Software.
 
    17. TERM; CONTINUED EFFECT; TERMINATION BY CESSATION OF USE
 
-This Agreement becomes effective on the Effective Date and shall continue in full force and effect for so long as Licensee
-accesses, possesses, or Uses the Software, including where the Software or any portion thereof is stored, saved, cached, or
-retained on any system, device, or storage medium.
+This Agreement becomes effective on the Effective Date and shall continue in full force and effect for so long as
+Licensee accesses, possesses, or Uses the Software, including where the Software or any portion thereof is stored,
+saved, cached, or retained on any system, device, or storage medium.
 
-Licensee may terminate this Agreement at any time by permanently ceasing all Use of the Software and fully complying with
-the deletion and destruction obligations set forth in Section 9 (Suspension and Termination), including deleting or destroying
-the Software and all copies, modifications, derivative works, outputs, and materials created using or derived from the Software.
+Licensee may terminate this Agreement at any time by permanently ceasing all Use of the Software and fully complying
+with the deletion and destruction obligations set forth in Section 9 (Suspension and Termination), including deleting
+or destroying the Software and all copies, modifications, derivative works, outputs, and materials created using or
+derived from the Software.
 
-For clarity, merely discontinuing active execution of the Software does not terminate this Agreement if the Software or any
-derivative, output, or copy remains in Licensee’s possession or control.
+For clarity, merely discontinuing active execution of the Software does not terminate this Agreement if the Software
+or any derivative, output, or copy remains in Licensee’s possession or control.
 
-Termination of this Agreement shall not relieve Licensee of any obligations that by their nature are intended to survive termination.
+Termination of this Agreement shall not relieve Licensee of any obligations that by their nature are intended to
+survive termination.
 
    18. SURVIVAL
-Sections relating to ownership, attribution, disclaimers, limitation of liability, indemnification, governing law, dispute
-resolution, amendments, and termination shall survive expiration or termination of this Agreement.
+Sections relating to ownership, attribution, disclaimers, limitation of liability, indemnification, governing law,
+dispute resolution, amendments, and termination shall survive expiration or termination of this Agreement.
