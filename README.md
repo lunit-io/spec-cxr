@@ -2,6 +2,8 @@
 
 A Python-based evaluation tool for comparing generated chest X-ray reports against reference reports using Large Language Models (LLMs). This tool provides structured evaluation of medical findings and differential diagnoses.
 
+Paper: https://papers.miccai.org/miccai-2025/paper/3344_paper.pdf
+
 ## Prerequisites
 
 - Python 3.8 or higher
@@ -162,3 +164,16 @@ You can customize evaluation settings by modifying configuration files located i
 - `*_prompt.yaml`: Contains the prompt templates
 - `finding.yaml`: Defines finding categories for evaluation
 - `ddx.yaml`: Defines differential diagnosis categories
+
+## Citation
+
+```
+@inproceedings{lee2025spec,
+  title={SPEC-CXR: Advancing Clinical Safety Through Entity-Level Performance Evaluation of Chest X-ray Report Generation},
+  author={Lee, Jung Oh and Cho, Junwoo and Kim, Junha and Dillard, Laurent and van Sonsbeek, Tom and Setio, Arnaud AA and Lee, Hyeonsoo and Yoo, Donggeun and Kim, Taesoo},
+  booktitle={International Conference on Medical Image Computing and Computer-Assisted Intervention},
+  pages={594--604},
+  year={2025},
+  organization={Springer}
+}
+```
